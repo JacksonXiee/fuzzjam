@@ -2,6 +2,8 @@
 
 [打开网页，指挥五只毛球](https://fuzzjam.jacksonxie.top/) · 作者 **JacksonXie** · [搜索抖音号 54330555951](https://www.douyin.com/search/54330555951?type=user)
 
+> **仅限非商业使用** · 欢迎学习、修改和免费分享。公开展示或分享时，请注明作者和来源并致谢。[查看完整许可](LICENSE.md)
+
 按空格让乐队开场，再把蓝色主唱往上一拽，听听它能唱多高。按 B 可以画出自己的节奏，按 L 切到夜场。
 
 ![五只毛球与演奏控制台](docs/stage.png)
@@ -62,3 +64,9 @@ node build.cjs
 ## 参与改进
 
 欢迎提交 Issue 或 Pull Request。反馈问题时请附浏览器、设备和复现步骤，避免上传私人录音。修改 src 后请重新生成 index.html，检查播放、拖动变调、切换夜场和录音导出。
+
+## 使用与致谢
+
+请勿出售源码、用毛球形象制作商品出售，或将项目打包成付费 App。修改后仍须遵守[非商业使用许可](LICENSE.md)。个人本地练习无需公开署名。分享作品时可使用下面的文字，并按实际情况说明改动。
+
+> 感谢 JacksonXie 的 [Fuzz Jam 毛球乐队](https://github.com/JacksonXiee/fuzzjam) 提供代码与素材。本版修改了角色配色和节奏。
