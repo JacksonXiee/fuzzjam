@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Fuzz Jam · 毛球乐队</title>
+<meta name="description" content="五只毛球，三首曲子，一支听你指挥的小乐队。点按、拖动、录下自己的演奏。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle fill='%233553ef' cx='40' cy='40' r='38'/%3E%3Cg fill='white'%3E%3Ccircle cx='26' cy='32' r='15'/%3E%3Ccircle cx='54' cy='32' r='15'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='30' cy='32' r='8'/%3E%3Ccircle cx='50' cy='32' r='8'/%3E%3Cpath d='M24 52H56Q40 78 24 52'/%3E%3C/g%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-width="1.6"/><path d="M16 8q3.5 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="i-silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-width="1.6"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M7.8 8a4.25 4 0 0 1 8.5-.4c0 3.3-4.3 3.2-4.3 6.1" stroke-width="2.65"/><circle cx="12" cy="18.75" r="1.53" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-tape" viewBox="0 0 24 24"><rect x="1.8" y="4.5" width="20.4" height="15" rx="3.2"/><rect x="5.6" y="8.2" width="12.8" height="4.6" rx="2.3"/><path d="m6 19 1.6-3h8.8l1.6 3"/><circle cx="8" cy="10.5" r=".8" stroke="none" fill="currentColor"/><circle cx="16" cy="10.5" r=".8" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 5q0-3 2.65-1.5L21 10.4q2.7 1.6 0 3.2L8.65 20.5Q6 22 6 19Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.6" fill="currentColor" stroke="none"/><rect x="14" y="4" width="5" height="16" rx="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9" stroke-width="2.6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke-width="2.3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24">
+ <g stroke-width="1.7"><rect x="2.8" y="2.8" width="7.1" height="7.1" rx="2"/><rect x="14" y="2.8" width="7.1" height="7.1" rx="2" fill="currentColor"/><rect x="2.8" y="14" width="7.1" height="7.1" rx="2" fill="currentColor"/><rect x="14" y="14" width="7.1" height="7.1" rx="2"/></g>
+</symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(13 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4.4" stroke-width="1.95"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="16" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="16" cy="16" r="1.4"/><circle cx="16" cy="8" r="1.4"/></g></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-5.8-.8a8 8 0 1 1 .8 7" stroke-width="2.25"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke-width="2.5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4a2.8 2.8 0 0 1 4 4L9 19ZM14 6l4 4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="i-arrows" viewBox="0 0 24 24"><path d="M12 2v20m-5-5 5 5 5-5M7 7l5-5 5 5" stroke-width="2.1"/></symbol>
+<symbol id="i-poke" viewBox="0 0 24 24"><path d="M9 13V5a2 2 0 0 1 4 0v6-2c0-2 3-2 3 0v2-1c0-1.6 3-1.6 3 .5V12c0-1.7 3-1.7 3 0v3q0 7-8 7-4 0-6-3l-4-6c-1.2-2.4 1.3-3.3 2.4-2.2Z" transform="translate(-1)"/><path d="M3 4 5 6M7 1l.5 1.5M2 8l1 .1"/></symbol>
+</defs>
+</svg>
+<main id="app">
+  <header>
+   <button class="brand" aria-label="毛球乐队，切换夜场模式" title="切换夜场模式（L）" aria-pressed="false">
+    <svg viewBox="0 0 58 52" width="49" height="44" aria-hidden="true">
+     <path fill="currentColor" d="M13 46Q1 47 7 37Q-5 37 5 28Q-4 23 8 20Q-1 9 14 13Q12 2 22 9Q27 -5 31 7Q40 -3 40 12Q54 4 48 18Q61 16 52 26Q64 32 51 35Q59 47 45 42Q48 54 36 47Q34 57 26 47Q16 55 17 45Z"/>
+     <g class="brand-eyes" transform="rotate(-8 30 25)"><ellipse cx="23" cy="25" rx="7" ry="8.5" fill="#fff"/><ellipse cx="37" cy="25" rx="7" ry="8.5" fill="#fff"/><g class="brand-pupils"><ellipse cx="25" cy="25" rx="3.1" ry="4"/><ellipse cx="37.7" cy="25" rx="3.1" ry="4"/></g></g>
+    </svg><span>毛球乐队</span>
+   </button>
+   <div id="utilities">
+    <button class="utility circle-button" id="help" aria-label="玩法说明" title="玩法说明"><svg class="ico"><use href="#i-help"/></svg></button>
+    <button class="utility circle-button" id="sound" aria-label="静音" title="静音"><svg class="ico"><use href="#i-sound"/></svg></button>
+    <button class="utility" id="library"><svg class="ico"><use href="#i-tape"/></svg><span>我的录音</span><span id="badge" hidden></span></button>
+   </div>
+  </header>
+  <section class="intro" aria-label="毛球乐队">
+    <h1>
+     <svg class="doodle left" viewBox="0 0 100 120" aria-hidden="true">
+      <g fill="currentColor" transform="rotate(-15 45 52)">
+       <path d="M20 63V29Q20 25 25 24L64 19Q69 18 69 22V54C70 64 49 72 47 61Q45 52 63 49V33L26 37V62Q26 72 14 75Q2 77 3 70Q4 62 20 60Z"/>
+      </g>
+      <path d="M68 78Q68 94 82 96Q68 96 65 113Q64 97 52 95Q64 93 68 78" fill="currentColor"/>
+     </svg>
+     <!-- LOGO -->
+     <svg class="doodle right" viewBox="0 0 100 120" aria-hidden="true">
+       <path d="M21 5Q20 21 34 23Q20 25 18 42Q18 27 4 24Q17 22 21 5" fill="currentColor"/>
+       <g fill="currentColor" transform="rotate(14 58 68)">
+       <path d="M52 80L51 36Q51 30 56 34Q67 46 79 49Q85 52 80 61Q69 58 58 50L59 83C58 98 33 103 31 91C29 83 44 78 52 80"/>
+       </g>
+     </svg>
+    </h1>
+    <p><span id="tip-click">点击毛球开关声部</span><i></i>上下拖动改变音调</p>
+  </section>
+  <section class="performers" aria-label="乐队成员"></section>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="deck" role="group" aria-label="演奏控制">
+    <div class="play-group">
+      <button class="circle-button" id="play" aria-label="播放" title="播放 / 暂停（空格）"><svg class="ico"><use href="#i-play"/></svg></button>
+      <button id="song" aria-expanded="false" aria-controls="songs" title="切换曲目"><span class="song-title"><span id="song-name">泡泡放克</span><svg class="ico"><use href="#i-down"/></svg></span><span class="meter" aria-hidden="true"></span></button>
+    </div>
+    <div id="songs" class="popover" hidden><strong>选择曲目</strong></div>
+    <span class="split"></span>
+    <div class="tempo">
+      <button class="circle-button adjust" id="slower" aria-label="减慢速度"><svg class="ico"><use href="#i-minus"/></svg></button>
+      <button id="speed" title="调整节拍速度" aria-expanded="false" aria-controls="speed-range"><span id="bpm">108</span> <small>BPM</small></button>
+      <button class="circle-button adjust" id="faster" aria-label="加快速度"><svg class="ico"><use href="#i-plus"/></svg></button>
+      <div id="speed-range" class="popover" hidden><label for="range">节拍速度</label><input type="range" id="range" min="64" max="156" value="108"></div>
+    </div>
+    <span class="split"></span>
+    <div class="toys">
+      <button class="circle-button" id="composer" aria-label="节拍画板" title="节拍画板（B）"><svg class="ico"><use href="#i-grid"/></svg></button>
+      <button class="circle-button" id="dice" aria-label="随机编曲" title="随机编曲"><svg class="ico"><use href="#i-dice"/></svg></button>
+      <button class="circle-button" id="reset" aria-label="重置编曲" title="重置编曲"><svg class="ico"><use href="#i-reset"/></svg></button>
+    </div>
+    <span class="split"></span>
+    <button id="record" aria-label="开始录音"><i></i><span>录音</span></button>
+  </div>
+  <div id="notice" role="status"></div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="dialog-head"><h2 id="guide-title">乐队怎么玩？</h2><button class="close circle-button" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div class="instructions">
+   <section><i><svg class="ico"><use href="#i-play"/></svg></i><div><b>乐队开场</b><p>按播放键或空格，五只毛球一起演奏。点曲名切歌，调节 BPM 改变速度。</p></div></section>
+   <section><i><svg class="ico"><use href="#i-poke"/></svg></i><div><b>挑选声部</b><p>演奏时点毛球或按 A S D F G，让它加入或休息。暂停时可以单独弹奏每个声音。</p></div></section>
+   <section><i><svg class="ico"><use href="#i-arrows"/></svg></i><div><b>拉高，压低</b><p>按住毛球向上或向下拖动，试试五档音高。也可以用 Shift 加字母键独奏，再按一次恢复。</p></div></section>
+   <section><i><svg class="ico"><use href="#i-grid"/></svg></i><div><b>画出自己的节奏</b><p>点四格图标或按 B 打开节拍画板。拖过格子来添加或擦掉音符，编辑会自动保存在本地。</p></div></section>
+   <section><i><svg class="ico"><use href="#i-dice"/></svg></i><div><b>即兴演出</b><p>掷骰子随机变奏，回转箭头重置速度、音高和声部，保留画板里的音符。点左上角的毛球标志或按 L，切换夜场灯光。</p></div></section>
+   <section><i class="red"><svg class="ico"><use href="#i-tape"/></svg></i><div><b>录一盘磁带</b><p>点录音开始，再点一次结束。只录制乐队的声音，最长三分钟，可在「我的录音」里下载 WAV。</p></div></section>
+ </div>
+ <button class="primary start">开始玩</button>
+</dialog>
+<dialog id="studio" aria-labelledby="studio-title">
+   <div class="dialog-head"><h2 id="studio-title">节拍画板</h2><button class="close circle-button" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+   <p class="studio-tip">点亮格子发声，拖动连画。每次循环一小节。</p>
+   <div class="transport">
+    <button id="section-play" class="circle-button" aria-label="播放本节"><svg class="ico"><use href="#i-play"/></svg></button>
+    <div class="tune-label"><b></b><small></small></div>
+    <div id="bars" role="group" aria-label="选择小节"></div>
+   </div>
+   <div id="piano"></div>
+   <div class="edit-bar">
+     <button id="undo">撤销</button>
+     <button id="clear-bar">清空本节</button>
+     <button id="reset-bar">还原本节</button>
+     <button id="done">回到舞台</button>
+   </div>
+</dialog>
+<dialog id="vault" aria-labelledby="vault-title">
+ <div class="dialog-head"><h2 id="vault-title">我的录音</h2><button class="close circle-button" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div id="tapes"></div>
+ <p class="footnote"></p>
+</dialog>
+<script>/* AUDIO */</script>
+<script>/* STAGE */</script>
+<script>/* TAPES */</script>
+<script>const bodies=/* BODIES */[];</script>
+<script>/* MAIN */</script>
+</body>
+</html>
