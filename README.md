@@ -1,6 +1,6 @@
 # Fuzz Jam · 毛球乐队
 
-[打开网页，指挥五只毛球](https://fuzzjam.jacksonxie.top/) · 作者 **JacksonXie** · [搜索抖音号 54330555951](https://www.douyin.com/search/54330555951?type=user)
+[打开网页，指挥五只毛球](https://fuzzjam.jacksonxie.top/) · 作者 **JacksonXie** · [抖音扫码关注](#抖音)
 
 > **仅限非商业使用** · 欢迎学习、修改和免费分享。公开展示或分享时，请注明作者和来源并致谢。[查看完整许可](LICENSE.md)
 
@@ -70,3 +70,9 @@ node build.cjs
 请勿出售源码、用毛球形象制作商品出售，或将项目打包成付费 App。修改后仍须遵守[非商业使用许可](LICENSE.md)。个人本地练习无需公开署名。分享作品时可使用下面的文字，并按实际情况说明改动。
 
 > 感谢 JacksonXie 的 [Fuzz Jam 毛球乐队](https://github.com/JacksonXiee/fuzzjam) 提供代码与素材。本版修改了角色配色和节奏。
+
+## 抖音
+
+用抖音扫一扫，或保存图片后从相册识别。也可以搜索抖音号 **54330555951** 找到我。
+
+<img src="docs/douyin.png" width="280" alt="JacksonXie 的抖音码，抖音号 54330555951">
